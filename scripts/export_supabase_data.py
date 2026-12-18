@@ -9,7 +9,7 @@ import os
 import sys
 from pathlib import Path
 
-DB_URL = "postgresql://postgres.adbyciulrgmhwlcsodfy:M1jTrRzAH3GaOyYu@aws-0-us-west-2.pooler.supabase.com:6543/postgres"
+DB_URL = os.environ.get("SUPABASE_DB_URL")
 OUTPUT = Path("data/seed/seed.sql")
 
 TABLES_IN_ORDER = [
@@ -63,6 +63,8 @@ def main():
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
 
     print(f"Connecting to Supabase...")
+    if not DB_URL:
+        sys.exit("Set SUPABASE_DB_URL to the pooler connection string.")
     conn = psycopg2.connect(DB_URL)
 
     with open(OUTPUT, "w", encoding="utf-8") as f:
